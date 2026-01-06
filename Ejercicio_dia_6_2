@@ -1,0 +1,11 @@
+import pandas as pd
+
+datos = pd.read_csv("D:\Clase\Python\EjercicioDia6_2\medallas.csv")
+datos = datos.fillna({"Oro": 0,"Plata":0,"Bronce":0})
+datos = datos.drop_duplicates("Pais")
+print(datos.sort_values("Oro",ascending=False).head(3))
+print("")
+print("")
+filtro = datos["Total"] > 10
+print(datos[filtro].sort_values("Total"))
+print(datos["Total"].std())
